@@ -43,7 +43,7 @@ radii = np.array([0.3, 0.6, 1.0, 2.0, 4.0]) * 1e-6
 g_num = [hs.g_critical(bg, I, ai, g_lo=1e-8, g_hi=1e-2, iters=14) for ai in radii]
 g_est = [hs.g_min_estimate(I, ai, K, tu - t0) for ai in radii]
 ax.loglog(1e6 * radii, g_num, "ko", mfc="w", label="transient simulation")
-ax.loglog(1e6 * radii, g_est, "C3-", label="Eq. (10)")
+ax.loglog(1e6 * radii, g_est, "C3-", label="closed-form estimate")
 ax.axhline(G0, color="C0", ls="--", lw=1, label="bare stack")
 ax.set(xlabel=r"dust radius a ($\mu$m)", ylabel=r"$G_{\min}$ (W/K)")
 ax.set_xticks([0.3, 1, 4], ["0.3", "1", "4"])

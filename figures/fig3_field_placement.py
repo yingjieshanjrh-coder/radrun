@@ -33,9 +33,9 @@ for f, c in ((fs[np.argmin(rows[:, 0])], "C0"), (fs[np.argmax(rows[:, 0])], "C3"
     _, _, zs, es = optics.normal_fields(n, [d for _, d in lay], 1.55)
     for (m, _), z, e in zip(lay, zs, es):
         ax.plot(1e3 * z, e, color=c, lw=2.2 if m.name == "Si" else 1.0)
-    ax.plot([], [], color=c, label=f"Si offset {1e3 * f * clad:.0f} nm")
-ax.set(xlabel="depth (nm)", ylabel=r"$|E/E_0|^2$ at 1.55 $\mu$m")
-ax.legend(frameon=False, loc="upper center", ncol=2, fontsize=6.5)
+    ax.plot([], [], color=c, label=f"offset {1e3 * f * clad:.0f} nm")
+ax.set(xlabel="depth (nm)", ylabel=r"$|E/E_0|^2$ at 1.55 $\mu$m", ylim=(0, 1.3))
+ax.legend(frameon=False, loc="upper right", fontsize=6.5)
 panel(ax, "a")
 
 ax = axs[1]

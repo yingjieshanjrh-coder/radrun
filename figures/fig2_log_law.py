@@ -45,8 +45,8 @@ pts = np.array(pts)
 
 ax = axs[0]
 ax.semilogx(ratios, tc_num, "k", lw=3, alpha=0.25, label="direct maximisation")
-ax.semilogx(ratios, tc_ex, "k", label="Eq. (6)")
-ax.semilogx(ratios, tc_ap, "C3--", label="Eq. (7)")
+ax.semilogx(ratios, tc_ex, "k", label="closed form")
+ax.semilogx(ratios, tc_ap, "C3--", label="logarithmic law")
 ax.semilogx(ratios, tc_0, "C0:", label=r"$\Theta/\ln(A_a/A_f)$")
 ax.set(xlabel=r"$A_a/A_f$", ylabel=r"$T_c$ (K)", ylim=(250, 900))
 ax.legend(frameon=False)
@@ -55,7 +55,7 @@ panel(ax, "a")
 ax = axs[1]
 m_mean = 4 + pts[:, 2].mean()
 th = [thermal.tc_arrhenius(r, theta, m_mean - 4) for r in ratios]
-ax.semilogx(ratios, th, "k", label=fr"Eq. (6), $m={m_mean:.2f}$")
+ax.semilogx(ratios, th, "k", label=fr"closed form, $m={m_mean:.2f}$")
 for a0, mk in zip(FLOORS, "o^s"):
     sel = pts[:, 3] == a0
     sc = ax.scatter(pts[sel, 0], pts[sel, 1], c=pts[sel, 4], s=14, marker=mk,
