@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "radrun: thermal-runaway limits of radiatively cooled multilayers under intense illumination"
+authors:
+  - family-names: Shan
+    given-names: Yingjie
+    email: yingjieshanjrh@gmail.com
+version: 0.1.0
+date-released: 2026-12-01
+license: MIT
