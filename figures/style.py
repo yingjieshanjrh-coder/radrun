@@ -13,7 +13,8 @@ OUTDIR.mkdir(exist_ok=True)
 
 COLORS = {
     "SiN": "#4C72B0", "TiO2": "#DD8452", "Si/SiO2": "#55A868",
-    "TiO2/SiO2": "#C44E52", "hBN/TiO2/SiN": "#8172B3", "hBN/SiN/Si/SiN": "#937860",
+    "TiO2/SiO2": "#C44E52", "Si/SiN": "#64B5CD", "SiN/Si/SiN": "#DA8BC3",
+    "TiO2/SiN": "#8C8C8C", "hBN/TiO2/SiN": "#8172B3", "hBN/SiN/Si/SiN": "#937860",
 }
 
 plt.rcParams.update({

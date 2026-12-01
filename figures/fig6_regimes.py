@@ -10,8 +10,8 @@ from radrun.design import ARCHITECTURES
 rows = json.loads((ROOT / "out" / "designs.json").read_text())
 cap = 100e9 / 10.0
 
-fig, axs = plt.subplots(1, 2, figsize=(6.6, 2.7), constrained_layout=True,
-                        gridspec_kw=dict(width_ratios=(1.15, 1)))
+fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.7), constrained_layout=True,
+                        gridspec_kw=dict(width_ratios=(1.25, 1, 1)))
 
 ax = axs[0]
 for arch in ARCHITECTURES:
@@ -26,7 +26,7 @@ ax.plot([], [], "ko", ms=4, label="beam-power limited")
 ax.plot([], [], "ko", mfc="w", ms=4, label="runaway limited")
 ax.set(xlabel=r"absorption floor $\alpha_f$ (cm$^{-1}$)",
        ylabel=r"$D$ to 0.2$c$ (Gm)")
-ax.legend(frameon=False, fontsize=6, ncol=1, loc="upper left")
+ax.legend(frameon=False, fontsize=5.5, ncol=1, loc="upper left")
 panel(ax, "a")
 
 ax = axs[1]
@@ -46,6 +46,17 @@ ax.set(xlabel=r"absorption floor $\alpha_f$ (cm$^{-1}$)",
        ylabel=r"$D_{\rm best\ single}/D_{\rm best\ stack}$",
        ylim=(0.8, max(ratio) * 1.25), xlim=(5e-5, 0.3))
 panel(ax, "b")
+
+ax = axs[2]
+steps = ["Si/SiO2", "Si/SiN", "SiN/Si/SiN", "hBN/SiN/Si/SiN"]
+for a0, mk in ((1e-2, "o"), (1e-1, "s")):
+    D = [next(x["D"] for x in rows if x["arch"] == s_ and x["a_floor"] == a0) / 1e9 for s_ in steps]
+    ax.plot(range(len(steps)), np.array(D) / D[0], mk + "-", color="k", ms=4, mfc="w" if mk == "s" else "k",
+            label=fr"$\alpha_f={a0:g}$ cm$^{{-1}}$")
+ax.set_xticks(range(len(steps)), ["Si/SiO$_2$", "Si/SiN", "SiN/Si/SiN", "+hBN"], rotation=25, fontsize=7)
+ax.set(ylabel=r"$D/D_{\rm Si/SiO_2}$", ylim=(0.3, 1.05))
+ax.legend(frameon=False, fontsize=6.5, loc="upper right")
+panel(ax, "c")
 
 save(fig, "fig6_regimes")
 for a0, b in zip(floors, best):

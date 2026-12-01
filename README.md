@@ -40,9 +40,11 @@ temperature-dependent absorption and radiative balance. Every result in
    distance to reach 0.2c (1 g payload, 10 m², 100 GW beam cap, first
    runaway as the constraint), the partitioned stack hBN/SiN/Si/SiN beats
    the best single-material sail by 1.4–2.2× over absorption floors
-   1e-4 to 1e-1 cm⁻¹ (Fig. 6). At low floors the beam power is the limit
-   and high-index Si wins. At realistic floors runaway is the limit, and
-   cladding Si in SiN keeps its activated share below threshold.
+   1e-4 to 1e-1 cm⁻¹ (Fig. 6). Control stacks show where the gain comes
+   from. At 1e-2 cm⁻¹, replacing SiO2 by SiN as Si's partner shortens D by
+   37 %, cladding the lit face adds 16 %, and a few nm of hBN add about 4 %.
+   With weakly temperature-sensitive films (T* = 800 K) the best stack is
+   the Si-free hBN/TiO2/SiN (Fig. S2).
 6. **Other radiatively cooled optics.** Metals obey `chi_A <= 1/2`
    (Hagen–Rubens), so a metal reflector cannot run away and is limited only
    by its maximum temperature. In quarter-wave mirrors `I_c` grows with pair

@@ -15,15 +15,16 @@ archs = list(ARCHITECTURES)
 fig, axs = plt.subplots(1, 2, figsize=(6.6, 2.6), constrained_layout=True,
                         gridspec_kw=dict(width_ratios=(1.5, 1)))
 ax = axs[0]
-w = 0.13
+w = 0.09
 for j, arch in enumerate(archs):
     D = [next(x["D"] for x in rows if x["arch"] == arch and x["t_star"] == t) / 1e9
          for t in t_stars]
-    ax.bar(np.arange(len(t_stars)) + (j - 2.5) * w, D, w, color=COLORS[arch], label=arch)
+    ax.bar(np.arange(len(t_stars)) + (j - (len(archs) - 1) / 2) * w, D, w, color=COLORS[arch], label=arch)
 ax.set_yscale("log")
+ax.set_ylim(40, 2500)
 ax.set_xticks(range(len(t_stars)), [f"{t:.0f}" for t in t_stars])
 ax.set(xlabel=r"$T^*$ of wide-gap films (K)", ylabel=r"$D$ to 0.2$c$ (Gm)")
-ax.legend(frameon=False, fontsize=6, ncol=2)
+ax.legend(frameon=False, fontsize=5.5, ncol=3, loc="upper right")
 panel(ax, "a")
 
 ax = axs[1]

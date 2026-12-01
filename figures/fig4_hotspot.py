@@ -8,7 +8,7 @@ from radrun import hotspot as hs
 from scipy.special import k0
 
 lib = library(a_floor=1e-2)
-layers = [(lib["hBN"], 0.008), (lib["TiO2"], 0.091), (lib["SiN"], 0.073)]
+layers = [(lib["hBN"], 0.010), (lib["TiO2"], 0.068), (lib["SiN"], 0.095)]
 st = Stack(layers)
 ic, tc = st.critical()
 I = 0.5 * ic
